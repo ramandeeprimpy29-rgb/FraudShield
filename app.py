@@ -78,21 +78,52 @@ def prepare_shap_values(input_frame):
     return transformed_df, fraud_values, base_value
 
 
-model_results = pd.DataFrame({
-    "Model": [
-        "Logistic Regression",
-        "Decision Tree",
-        "Random Forest"
-    ],
-    "Accuracy": [96.95, 97.35, 97.80],
-    "Precision": [18.37, 24.44, 29.41],
-    "Recall": [30.00, 36.67, 33.33],
-    "F1 Score": [22.78, 29.33, 31.25],
-    "ROC-AUC": [91.09, 71.27, 92.48],
-    "PR-AUC": [19.47, 23.33, 27.60]
-})
+model_comparison = pd.read_csv(BASE_DIR / "outputs" / "model_comparison.csv")
 
-confusion_matrix = [[1946, 24], [20, 10]]
+model_results = model_comparison.rename(columns={
+    "Test_Accuracy": "Accuracy",
+    "Test_Precision": "Precision",
+    "Test_Recall": "Recall",
+    "Test_F1": "F1 Score",
+    "Test_ROC_AUC": "ROC-AUC",
+    "Test_PR_AUC": "PR-AUC"
+})[
+    [
+        "Model",
+        "Accuracy",
+        "Precision",
+        "Recall",
+        "F1 Score",
+        "ROC-AUC",
+        "PR-AUC"
+    ]
+].copy()
+
+metric_columns = [
+    "Accuracy",
+    "Precision",
+    "Recall",
+    "F1 Score",
+    "ROC-AUC",
+    "PR-AUC"
+]
+
+model_results[metric_columns] = model_results[metric_columns] * 100
+
+test_predictions = pd.read_csv(BASE_DIR / "outputs" / "test_predictions.csv")
+
+actual = test_predictions["actual"]
+predicted = test_predictions["predicted"]
+
+tn = int(((actual == 0) & (predicted == 0)).sum())
+fp = int(((actual == 0) & (predicted == 1)).sum())
+fn = int(((actual == 1) & (predicted == 0)).sum())
+tp = int(((actual == 1) & (predicted == 1)).sum())
+
+confusion_matrix = [
+    [tn, fp],
+    [fn, tp]
+]
 
 st.markdown("""
 <style>
@@ -178,7 +209,6 @@ hr {
 </style>
 """, unsafe_allow_html=True)
 
-# Sidebar navigation
 with st.sidebar:
     st.markdown("## 🛡️ FraudShield")
     st.caption("Credit Card Fraud Detection")
@@ -210,7 +240,6 @@ st.markdown(
 
 st.write("")
 
-# Dashboard
 if page == "📊 Dashboard":
 
     st.subheader("📊 Project Dashboard")
@@ -398,7 +427,6 @@ if page == "📊 Dashboard":
         hide_index=True
     )
 
-# Live Prediction
 elif page == "🔍 Live Prediction":
 
     st.subheader("🔍 Transaction Analysis")
@@ -616,7 +644,6 @@ elif page == "🔍 Live Prediction":
             "Enter the transaction details and click Analyze Transaction."
         )
 
-# About Project
 elif page == "📘 About Project":
 
     st.subheader("📘 About FraudShield")

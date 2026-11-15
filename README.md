@@ -1,3 +1,4 @@
+
 # FraudShield - Credit Card Fraud Detection System
 
 ## 1. Project Overview
@@ -6,7 +7,7 @@ FraudShield is a machine learning-based credit card fraud detection system devel
 
 The project uses multiple classification algorithms and compares their performance to select a suitable model. It also provides an interactive Streamlit dashboard for transaction prediction, model evaluation, and explainable AI-based insights.
 
-The selected model is a Random Forest Classifier
+The selected model is a Random Forest Classifier.
 
 ## 2. Key Features
 
@@ -94,11 +95,23 @@ Random Forest achieved the highest validation F1-score of approximately 0.5373 a
 
 The model correctly identified 10 out of 30 fraudulent transactions in the test set.
 
+### Confusion Matrix Interpretation
+
+The confusion matrix provides four important classification outcomes:
+
+- **True Negatives (TN): 1946** — Genuine transactions correctly identified as genuine.
+- **False Positives (FP): 24** — Genuine transactions incorrectly classified as fraudulent.
+- **False Negatives (FN): 20** — Fraudulent transactions incorrectly classified as genuine.
+- **True Positives (TP): 10** — Fraudulent transactions correctly identified as fraudulent.
+
+This analysis helps evaluate the model's ability to identify fraud and understand its classification errors.
+
 ### Decision Threshold
 
 The selected model uses a decision threshold of approximately **59.34%**, optimized using validation data.
 
 A transaction is classified as potentially fraudulent when its predicted fraud probability meets or exceeds this threshold.
+
 ### Interpretation of Evaluation Metrics
 
 The model evaluation uses multiple metrics because the dataset contains an imbalanced distribution of genuine and fraudulent transactions.
@@ -125,7 +138,20 @@ Two types of SHAP visualizations are included:
 
 These visualizations help understand the factors influencing the model's predictions.
 
-## 7. Technologies Used
+## 7. Project Workflow
+
+The FraudShield system follows these major stages:
+
+1. **Dataset Loading:** Load the credit card transaction dataset.
+2. **Data Preprocessing:** Prepare numerical and categorical features using suitable preprocessing techniques.
+3. **Data Splitting:** Divide the dataset into training, validation, and testing sets using stratified splitting.
+4. **Model Training:** Train Logistic Regression, Decision Tree, and Random Forest classifiers.
+5. **Model Evaluation:** Compare models using accuracy, precision, recall, F1-score, ROC-AUC, and PR-AUC.
+6. **Model Selection:** Select the model using validation F1-score.
+7. **Prediction:** Estimate fraud probability for user-entered transaction details.
+8. **Explainability:** Use SHAP visualizations to understand model predictions.
+
+## 8. Technologies Used
 
 - Python
 - Pandas
@@ -137,7 +163,7 @@ These visualizations help understand the factors influencing the model's predict
 - SHAP
 - Joblib
 
-## 8. Project Structure
+## 9. Project Structure
 
 ```text
 FraudShield/
@@ -157,7 +183,7 @@ FraudShield/
 |-- .gitignore
 ```
 
-## 9. Installation and Setup
+## 10. Installation and Setup
 
 ### Step 1: Clone the Repository
 
@@ -185,7 +211,7 @@ python -m streamlit run app.py
 
 The Streamlit application will open in the browser.
 
-## 10. Model Training
+## 11. Model Training
 
 To train and compare the machine learning algorithms again, run:
 
@@ -195,7 +221,7 @@ python train_model.py
 
 The training process generates the trained model, model comparison results, metadata, and test predictions.
 
-## 11. Model Evaluation and Limitations
+## 12. Model Evaluation and Limitations
 
 Although the model achieves 97.80% test accuracy, its fraud recall is 33.33%.
 
@@ -205,7 +231,7 @@ The imbalanced dataset affects fraud detection performance. Accuracy alone is th
 
 The system is an academic prototype and should not be treated as a production-ready financial fraud detection solution.
 
-## 12. Future Scope
+## 13. Future Scope
 
 - Improve fraud detection recall.
 - Explore advanced class imbalance handling techniques.
@@ -214,7 +240,7 @@ The system is an academic prototype and should not be treated as a production-re
 - Test on larger and more diverse transaction datasets.
 - Explore model monitoring and deployment improvements.
 
-## 13. Disclaimer
+## 14. Disclaimer
 
 FraudShield is developed for educational and academic purposes. Its predictions are model-generated estimates and should not be treated as definitive financial decisions.
 

@@ -99,6 +99,20 @@ The model correctly identified 10 out of 30 fraudulent transactions in the test 
 The selected model uses a decision threshold of approximately **59.34%**, optimized using validation data.
 
 A transaction is classified as potentially fraudulent when its predicted fraud probability meets or exceeds this threshold.
+### Interpretation of Evaluation Metrics
+
+The model evaluation uses multiple metrics because the dataset contains an imbalanced distribution of genuine and fraudulent transactions.
+
+- **Accuracy:** Measures the overall proportion of correctly classified transactions.
+- **Precision:** Measures how many transactions predicted as fraudulent were actually fraudulent.
+- **Recall:** Measures how many actual fraudulent transactions were correctly identified.
+- **F1-Score:** Provides a balance between precision and recall.
+- **ROC-AUC:** Measures the model's ability to distinguish between genuine and fraudulent transactions across different thresholds.
+- **PR-AUC:** Evaluates the precision-recall trade-off and is particularly useful for imbalanced classification datasets.
+
+Random Forest achieved the highest test accuracy (97.80%), F1-score (31.25%), ROC-AUC (0.9248), and PR-AUC (0.2760) among the three evaluated models. However, Decision Tree achieved a higher fraud recall (36.67%) compared with Random Forest (33.33%).
+
+These results demonstrate why multiple evaluation metrics are important when assessing fraud detection systems.
 
 ## 6. Explainable Artificial Intelligence (XAI)
 
